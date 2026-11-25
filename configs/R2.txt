@@ -1,0 +1,45 @@
+! ============================================================
+! R2 — Unidade 1 (Desenvolvimento, Suporte técnico)
+! Modelo: Cisco 2911 + módulo HWIC-2T no slot 0 (Serial0/0/0 e 0/0/1)
+! ============================================================
+configure terminal
+hostname R2
+no ip domain-lookup
+!
+! --- LANs ---
+interface GigabitEthernet0/0
+ description LAN Desenvolvimento 10.20.0.192/26
+ ip address 10.20.0.193 255.255.255.192
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description LAN Suporte 10.20.1.64/27
+ ip address 10.20.1.65 255.255.255.224
+ no shutdown
+exit
+!
+! --- Enlaces WAN ---
+interface Serial0/0/0
+ description Enlace R1-R2 10.20.1.128/30 (lado DTE)
+ ip address 10.20.1.130 255.255.255.252
+ no shutdown
+exit
+interface Serial0/0/1
+ description Enlace R2-R3 10.20.1.132/30 (lado DCE)
+ ip address 10.20.1.133 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+!
+! --- OSPFv2, área 0 ---
+router ospf 1
+ router-id 2.2.2.2
+ network 10.20.0.192 0.0.0.63 area 0
+ network 10.20.1.64 0.0.0.31 area 0
+ network 10.20.1.128 0.0.0.3 area 0
+ network 10.20.1.132 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+ passive-interface GigabitEthernet0/1
+exit
+end
+write memory

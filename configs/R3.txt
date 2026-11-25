@@ -1,0 +1,37 @@
+! ============================================================
+! R3 — Unidade 2 (Operações)
+! Modelo: Cisco 2911 + módulo HWIC-2T no slot 0 (Serial0/0/0 e 0/0/1)
+! ============================================================
+configure terminal
+hostname R3
+no ip domain-lookup
+!
+! --- LAN ---
+interface GigabitEthernet0/0
+ description LAN Operacoes 10.20.1.0/26
+ ip address 10.20.1.1 255.255.255.192
+ no shutdown
+exit
+!
+! --- Enlaces WAN (R3 é DTE nos dois) ---
+interface Serial0/0/0
+ description Enlace R1-R3 10.20.1.136/30
+ ip address 10.20.1.138 255.255.255.252
+ no shutdown
+exit
+interface Serial0/0/1
+ description Enlace R2-R3 10.20.1.132/30
+ ip address 10.20.1.134 255.255.255.252
+ no shutdown
+exit
+!
+! --- OSPFv2, área 0 ---
+router ospf 1
+ router-id 3.3.3.3
+ network 10.20.1.0 0.0.0.63 area 0
+ network 10.20.1.132 0.0.0.3 area 0
+ network 10.20.1.136 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+exit
+end
+write memory
