@@ -1,0 +1,125 @@
+Verificacao OSPF - show ip ospf neighbor / show ip protocols / show ip ospf interface brief
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+===== R1 =====
+R1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:39    10.20.1.130     Serial0/0/0
+3.3.3.3           0   FULL/  -        00:00:36    10.20.1.138     Serial0/0/1
+R1#show ip ospf interface brief
+Interface     PID   Area                     IP Address/Mask          Cost  State  Nbrs F/C
+Gig0/0          1   0                      10.20.0.1/255.255.255.128   1     WAIT  0/0
+Gig0/1          1   0                    10.20.0.129/255.255.255.192   1     WAIT  0/0
+Gig0/2          1   0                     10.20.1.97/255.255.255.224   1     WAIT  0/0
+Se0/0/0         1   0                    10.20.1.129/255.255.255.252   64   POINT  0/0
+Se0/0/1         1   0                    10.20.1.137/255.255.255.252   64   POINT  0/0
+
+R1#
+
+R1#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.20.0.0 0.0.0.127 area 0
+    10.20.0.128 0.0.0.63 area 0
+    10.20.1.96 0.0.0.31 area 0
+    10.20.1.128 0.0.0.3 area 0
+    10.20.1.136 0.0.0.3 area 0
+  Passive Interface(s): 
+    GigabitEthernet0/0
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:20:06
+    2.2.2.2              110      00:20:06
+    3.3.3.3              110      00:20:06
+  Distance: (default is 110)
+
+R1#
+
+===== R2 =====
+R2#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           0   FULL/  -        00:00:39    10.20.1.129     Serial0/0/0
+3.3.3.3           0   FULL/  -        00:00:37    10.20.1.134     Serial0/0/1
+R2#show ip ospf interface brief
+Interface     PID   Area                     IP Address/Mask          Cost  State  Nbrs F/C
+Gig0/0          1   0                    10.20.0.193/255.255.255.192   1     WAIT  0/0
+Gig0/1          1   0                     10.20.1.65/255.255.255.224   1     WAIT  0/0
+Se0/0/0         1   0                    10.20.1.130/255.255.255.252   64   POINT  0/0
+Se0/0/1         1   0                    10.20.1.133/255.255.255.252   64   POINT  0/0
+
+R2#
+
+R2#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.20.0.192 0.0.0.63 area 0
+    10.20.1.64 0.0.0.31 area 0
+    10.20.1.128 0.0.0.3 area 0
+    10.20.1.132 0.0.0.3 area 0
+  Passive Interface(s): 
+    GigabitEthernet0/0
+    GigabitEthernet0/1
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:21:49
+    2.2.2.2              110      00:21:49
+    3.3.3.3              110      00:21:49
+  Distance: (default is 110)
+
+R2#
+
+===== R3 =====
+R3#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           0   FULL/  -        00:00:33    10.20.1.137     Serial0/0/0
+2.2.2.2           0   FULL/  -        00:00:33    10.20.1.133     Serial0/0/1
+R3#show ip ospf interface brief
+Interface     PID   Area                     IP Address/Mask          Cost  State  Nbrs F/C
+Gig0/0          1   0                      10.20.1.1/255.255.255.192   1     WAIT  0/0
+Se0/0/0         1   0                    10.20.1.138/255.255.255.252   64   POINT  0/0
+Se0/0/1         1   0                    10.20.1.134/255.255.255.252   64   POINT  0/0
+
+R3#
+
+R3#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 3.3.3.3
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.20.1.0 0.0.0.63 area 0
+    10.20.1.132 0.0.0.3 area 0
+    10.20.1.136 0.0.0.3 area 0
+  Passive Interface(s): 
+    GigabitEthernet0/0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:23:15
+    2.2.2.2              110      00:23:15
+    3.3.3.3              110      00:23:15
+  Distance: (default is 110)
+
+R3#

@@ -1,0 +1,33 @@
+T7 - Estado apos a falha do enlace R1-R3
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+===== R1 =====
+end
+R1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:30    10.20.1.130     Serial0/0/0
+R1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 12 subnets, 5 masks
+O       10.20.0.192 [110/65] via 10.20.1.130, 00:31:03, Serial0/0/0
+O       10.20.1.0 [110/129] via 10.20.1.130, 00:04:17, Serial0/0/0
+O       10.20.1.64 [110/65] via 10.20.1.130, 00:31:03, Serial0/0/0
+O       10.20.1.132 [110/128] via 10.20.1.130, 00:04:17, Serial0/0/0
+
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+===== PC-ADM1 =====
+C:\>tracert 10.20.1.10
+
+Tracing route to 10.20.1.10 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      10.20.0.1
+  2   13 ms     14 ms     5 ms      10.20.1.130
+  3   27 ms     25 ms     4 ms      10.20.1.134
+  4   5 ms      29 ms     28 ms     10.20.1.10
+
+Trace complete.
+
+C:\>

@@ -1,0 +1,28 @@
+T5 - Caminho entre unidades (tracert para PC-OPS1 10.20.1.10)
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+===== PC-ADM1 =====
+C:\>tracert 10.20.1.10
+
+Tracing route to 10.20.1.10 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      10.20.0.1
+  2   7 ms      10 ms     20 ms     10.20.1.138
+  3   *         7 ms      0 ms      10.20.1.10
+
+Trace complete.
+
+C:\>
+
+===== PC-DEV1 =====
+C:\>tracert 10.20.1.10
+
+Tracing route to 10.20.1.10 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      10.20.0.193
+  2   11 ms     0 ms      7 ms      10.20.1.134
+  3   0 ms      14 ms     0 ms      10.20.1.10
+
+Trace complete.
+
+C:\>

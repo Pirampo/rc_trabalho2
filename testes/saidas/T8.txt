@@ -1,0 +1,47 @@
+T8 - Recuperacao do enlace R1-R3 (no shutdown em R1 Serial0/0/1)
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+===== R1 =====
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface Serial0/0/1
+R1(config-if)#no shutdown
+
+R1(config-if)#end
+R1#
+%LINK-5-CHANGED: Interface Serial0/0/1, changed state to up
+
+%SYS-5-CONFIG_I: Configured from console by console
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/0/1, changed state to up
+
+00:43:01: %OSPF-5-ADJCHG: Process 1, Nbr 3.3.3.3 on Serial0/0/1 from LOADING to FULL, Loading Done
+
+R1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:33    10.20.1.130     Serial0/0/0
+3.3.3.3           0   FULL/  -        00:00:38    10.20.1.138     Serial0/0/1
+R1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 14 subnets, 5 masks
+O       10.20.0.192 [110/65] via 10.20.1.130, 00:33:10, Serial0/0/0
+O       10.20.1.0 [110/65] via 10.20.1.138, 00:00:36, Serial0/0/1
+O       10.20.1.64 [110/65] via 10.20.1.130, 00:33:10, Serial0/0/0
+O       10.20.1.132 [110/128] via 10.20.1.130, 00:00:36, Serial0/0/0
+                    [110/128] via 10.20.1.138, 00:00:36, Serial0/0/1
+
+R1#
+
+===== PC-ADM1 =====
+C:\>tracert 10.20.1.10
+
+Tracing route to 10.20.1.10 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      10.20.0.1
+  2   10 ms     0 ms      0 ms      10.20.1.138
+  3   0 ms      5 ms      16 ms     10.20.1.10
+
+Trace complete.
+
+C:\>

@@ -1,0 +1,29 @@
+T3 - Conectividade entre LANs do mesmo roteador (R1): PC-ADM1 -> PC-LAB1
+(saidas copiadas do Cisco Packet Tracer 9.0.1, prompt do PC-ADM1)
+
+C:\>ping 10.20.0.130
+
+Pinging 10.20.0.130 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.20.0.130: bytes=32 time<1ms TTL=127
+Reply from 10.20.0.130: bytes=32 time=16ms TTL=127
+Reply from 10.20.0.130: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.20.0.130:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 16ms, Average = 5ms
+
+C:\>
+
+C:\>tracert 10.20.0.130
+
+Tracing route to 10.20.0.130 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      0 ms      10.20.0.1
+  2   0 ms      0 ms      0 ms      10.20.0.130
+
+Trace complete.
+
+C:\>
