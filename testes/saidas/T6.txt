@@ -1,0 +1,106 @@
+T6 - Falha do enlace R1-R3 (shutdown em R1 Serial0/0/1) com ping continuo
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+Resumo: 1 ping perdido ("Request timed out.") de 72 enviados (Received = 71, 2% loss).
+O TTL das respostas passou de 126 (caminho R1->R3) para 125 (caminho R1->R2->R3).
+
+===== Console do R1 =====
+R1#
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface Serial0/0/1
+R1(config-if)#shutdown
+
+R1(config-if)#
+%LINK-5-CHANGED: Interface Serial0/0/1, changed state to administratively down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/0/1, changed state to down
+
+00:37:13: %OSPF-5-ADJCHG: Process 1, Nbr 3.3.3.3 on Serial0/0/1 from FULL to DOWN, Neighbor Down: Interface down or detached
+
+===== PC-ADM1 (ping -t, interrompido com Ctrl+C apos a convergencia) =====
+C:\>ping -t 10.20.1.10
+
+Pinging 10.20.1.10 with 32 bytes of data:
+
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=16ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=23ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=26ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=24ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=14ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=27ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=19ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=14ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=24ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=23ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=21ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=22ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=22ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=2ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=7ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=26ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=2ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=25ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=12ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=15ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=23ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=11ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=12ms TTL=126
+Reply from 10.20.1.10: bytes=32 time=19ms TTL=126
+Request timed out.
+Reply from 10.20.1.10: bytes=32 time=44ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=39ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=44ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=34ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=37ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=44ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=32ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=34ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=27ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=32ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=37ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=41ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=35ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=47ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=43ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=39ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=40ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=42ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=31ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=39ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=4ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=26ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=39ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=36ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=36ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=34ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=33ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=35ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=43ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=30ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=40ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=36ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=22ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=37ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=29ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=43ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=42ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=25ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=31ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=13ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=36ms TTL=125
+Reply from 10.20.1.10: bytes=32 time=27ms TTL=125
+
+Ping statistics for 10.20.1.10:
+    Packets: Sent = 72, Received = 71, Lost = 1 (2% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 2ms, Maximum = 47ms, Average = 28ms
+
+Control-C
+^C
+C:\>

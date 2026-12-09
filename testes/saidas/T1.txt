@@ -1,0 +1,179 @@
+T1 - ipconfig nos PCs e show ip interface brief nos roteadores
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+
+===== PC-ADM1 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::203:E4FF:FE59:7992
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.0.10
+   Subnet Mask.....................: 255.255.255.128
+   Default Gateway.................: ::
+                                     10.20.0.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== PC-ADM2 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::2D0:58FF:FE66:192
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.0.11
+   Subnet Mask.....................: 255.255.255.128
+   Default Gateway.................: ::
+                                     10.20.0.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== PC-LAB1 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:43FF:FE9E:4685
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.0.130
+   Subnet Mask.....................: 255.255.255.192
+   Default Gateway.................: ::
+                                     10.20.0.129
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== PC-DEV1 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE12:3508
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.0.202
+   Subnet Mask.....................: 255.255.255.192
+   Default Gateway.................: ::
+                                     10.20.0.193
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== PC-SUP1 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::290:21FF:FE2D:BC8A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.1.74
+   Subnet Mask.....................: 255.255.255.224
+   Default Gateway.................: ::
+                                     10.20.1.65
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== PC-OPS1 =====
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:42FF:FE28:95EC
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.1.10
+   Subnet Mask.....................: 255.255.255.192
+   Default Gateway.................: ::
+                                     10.20.1.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+===== R1 =====
+R1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.20.0.1       YES manual up                    up 
+GigabitEthernet0/1     10.20.0.129     YES manual up                    up 
+GigabitEthernet0/2     10.20.1.97      YES manual up                    up 
+Serial0/0/0            10.20.1.129     YES manual up                    up 
+Serial0/0/1            10.20.1.137     YES manual up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#
+
+===== R2 =====
+R2#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.20.0.193     YES manual up                    up 
+GigabitEthernet0/1     10.20.1.65      YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Serial0/0/0            10.20.1.130     YES manual up                    up 
+Serial0/0/1            10.20.1.133     YES manual up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+R2#
+
+===== R3 =====
+R3#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.20.1.1       YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES unset  administratively down down 
+GigabitEthernet0/2     unassigned      YES unset  administratively down down 
+Serial0/0/0            10.20.1.138     YES manual up                    up 
+Serial0/0/1            10.20.1.134     YES manual up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+R3#

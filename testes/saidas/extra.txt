@@ -1,0 +1,63 @@
+Extra - Manipulacao de custo OSPF (ip ospf cost 200 em R1 Serial0/0/1)
+(saidas copiadas do Cisco Packet Tracer 9.0.1)
+Obs.: o primeiro "show ip route ospf" foi executado logo apos o comando, antes do
+recalculo do SPF; o segundo, ~10 s depois, ja mostra a rota via R2.
+
+===== R1 (aplicando o custo) =====
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface Serial0/0/1
+R1(config-if)#ip ospf cost 200
+R1(config-if)#end
+R1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 14 subnets, 5 masks
+O       10.20.0.192 [110/65] via 10.20.1.130, 00:34:31, Serial0/0/0
+O       10.20.1.0 [110/65] via 10.20.1.138, 00:01:57, Serial0/0/1
+O       10.20.1.64 [110/65] via 10.20.1.130, 00:34:31, Serial0/0/0
+O       10.20.1.132 [110/128] via 10.20.1.130, 00:01:57, Serial0/0/0
+                    [110/128] via 10.20.1.138, 00:01:57, Serial0/0/1
+
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 14 subnets, 5 masks
+O       10.20.0.192 [110/65] via 10.20.1.130, 00:34:52, Serial0/0/0
+O       10.20.1.0 [110/129] via 10.20.1.130, 00:00:16, Serial0/0/0
+O       10.20.1.64 [110/65] via 10.20.1.130, 00:34:52, Serial0/0/0
+O       10.20.1.132 [110/128] via 10.20.1.130, 00:00:16, Serial0/0/0
+
+R1#
+
+===== PC-ADM1 (com custo 200 em R1 S0/0/1) =====
+C:\>tracert 10.20.1.10
+
+Tracing route to 10.20.1.10 over a maximum of 30 hops: 
+
+  1   0 ms      0 ms      11 ms     10.20.0.1
+  2   13 ms     7 ms      9 ms      10.20.1.130
+  3   32 ms     5 ms      26 ms     10.20.1.138
+  4   0 ms      9 ms      1 ms      10.20.1.10
+
+Trace complete.
+
+C:\>
+
+===== R1 (removendo o custo) =====
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface Serial0/0/1
+R1(config-if)#no ip ospf cost
+R1(config-if)#end
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 14 subnets, 5 masks
+O       10.20.0.192 [110/65] via 10.20.1.130, 00:36:35, Serial0/0/0
+O       10.20.1.0 [110/65] via 10.20.1.138, 00:00:16, Serial0/0/1
+O       10.20.1.64 [110/65] via 10.20.1.130, 00:36:35, Serial0/0/0
+O       10.20.1.132 [110/128] via 10.20.1.130, 00:00:16, Serial0/0/0
+                    [110/128] via 10.20.1.138, 00:00:16, Serial0/0/1
+
+R1#
